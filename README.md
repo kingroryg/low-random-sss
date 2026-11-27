@@ -22,6 +22,9 @@ Uses only the Python 3 standard library (`seed=42`) to verify:
 * Exhaustive distance verification over all $69{,}905$ projective nonzero codewords for the MDS multiplication code over $\mathbb{F}_{16}[T]/(T^5 - 2)$ ($d_{\min} = 6$, $d_\cup = 3$), plus the sparse $x_1 = \theta$ threshold check ($5/125$ insecure at $k = 2$; $0/125$ at $k = 3$).
 * Exact BCH phase transition over $\mathbb{F}_{2^8}$, affine-hyperplane check over $\mathbb{F}_{2^6}$, small-field tightness histograms (algebraic roots and valid setup pairs), collusion shift audit over $\mathbb{F}_{2^5}$, and the Möbius orbit slice equivalence across all 245 admissible orbit starts in $\mathbb{F}_{2^8}$.
 
+### Reference Scheme Implementation (`schemes.py`)
+Standalone Python 3 reference implementation of Algorithms 1–4 from Appendix A (single-seed additive shift, two-seed rational pole, zero-randomness affine hyperplane / BCH primitive prefix / tower MDS over $\mathbb{F}_{16}[T]/(T^5 - 2)$, and unmodified standard Shamir `share` / `reconstruct`) with self-tests over $\mathbb{F}_{2^{128}}$, $\mathbb{F}_{2^{256}}$, and $\mathbb{F}_{2^8}$.
+
 ## Reproduction
 
 ### Build the Lean 4 library
@@ -32,7 +35,8 @@ lake exe cache get   # fetches precompiled Mathlib v4.20.0 .olean files
 lake build
 ```
 
-### Run the Python audit
+### Run the Python audit and reference self-tests
 ```bash
 python3 verify_paper.py
+python3 schemes.py
 ```
